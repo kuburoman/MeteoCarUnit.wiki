@@ -4,37 +4,50 @@
 
 Returns json data about a single user.
 
-###  URL
-/data/access
- Method:
-GET
-* URL Params: 
-None
-Data Params:
-boardUnitId=[String]
-secretKey=[String]
-username=[String]
-password=[String]
+<dl>
+  <dt>URL:</dt>
+  <dd>/data/login</dd>
 
-Success Response:
-Code: 200 
-Content: { id : 12, name : "Michael Bloom" }
+  <dt>Method:</dt>
+  <dd>POST</dd>
 
-Error Response:
+  <dt>URL Params:</dt>
+  <dd>None</dd>
 
-Code: 404 NOT FOUND 
-Content: { error : "User doesn't exist" }
-OR
+  <dt>Data Params:</dt>
+  <dd>boardUnitId=[String]</dd>
+  <dd>secretKey=[String]</dd>
+  <dd>username=[String]</dd>
+  <dd>password=[String]</dd>
 
-Code: 401 UNAUTHORIZED 
-Content: { error : "You are unauthorized to make this request." }
-Sample Call:
+  <dt>Success Response:</dt>
+  <dd>Code: 200</dd>
+  <dd>Content: { id : 12, name : "Michael Bloom" }</dd>
 
-  $.ajax({
-    url: "/users/1",
-    dataType: "json",
-    type : "GET",
-    success : function(r) {
-      console.log(r);
-    }
+  <dt>Error Response:</dt>
+  <dd>Code: 404 NOT FOUND</dd>
+  <dd>Content: { error : "User doesn't exist" }</dd>
+
+  <dt>Sample call</dt>
+  <dd>
+<pre>
+<code>
+    $.ajax({
+       url: "/users/1",
+       dataType: "json",
+       type : "GET",
+       success : function(r) {
+          console.log(r);
+      }
   });
+</code>
+</pre>
+</dd>
+</dl>
+
+#### Sample Call:
+
+
+
+
+
