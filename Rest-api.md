@@ -2,7 +2,7 @@
 
 ## User login
 
-Returns json data about a single user.
+Verifies username and password and returns information if user is admin.
 
 <dl>
   <dt>URL:</dt>
@@ -15,37 +15,36 @@ Returns json data about a single user.
   <dd>None</dd>
 
   <dt>Data Params:</dt>
-  <dd>boardUnitId=[String]</dd>
-  <dd>secretKey=[String]</dd>
-  <dd>username=[String]</dd>
-  <dd>password=[String]</dd>
+  <dd>
+      boardUnitId=[String]<br>
+      secretKey=[String]<br>
+      username=[String]<br>
+      password=[String]
+  </dd>
 
   <dt>Success Response:</dt>
-  <dd>Code: 200</dd>
-  <dd>Content: { id : 12, name : "Michael Bloom" }</dd>
-
+  <dd>
+      Code: 200<br>
+      Content:<br>
+      <code>{ "isAdmin": [Boolean] }</code>
+  </dd>
   <dt>Error Response:</dt>
-  <dd>Code: 404 NOT FOUND</dd>
-  <dd>Content: { error : "User doesn't exist" }</dd>
+  <dd>
+      Code: 404 NOT FOUND<br>
+      Content:<br> 
+      <code>{ "error": "User not found for param combination" }</code>
+  </dd>
 
   <dt>Sample call</dt>
-  <dd>
-<pre>
-<code>
-    $.ajax({
-       url: "/users/1",
-       dataType: "json",
-       type : "GET",
-       success : function(r) {
-          console.log(r);
-      }
-  });
-</code>
-</pre>
-</dd>
-</dl>
-
-#### Sample Call:
+  <dd><pre><code>
+  {
+      "boardUnitId": "android2",<br>
+      "secretKey": "Ninjahash",<br>
+      "username": "Johny",<br>
+      "password": "root"
+  }
+  </code></pre></dd>
+  </dl>
 
 
 
