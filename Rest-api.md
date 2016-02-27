@@ -26,13 +26,19 @@ Verifies username and password and returns information if user is admin.
   <dd>
       Code: 200<br>
       Content:<br>
-      <code>{ "isAdmin": [Boolean] }</code>
+      <code>{ 
+                "status": "ok"
+                "isAdmin": [Boolean] 
+            }</code>
   </dd>
   <dt>Error Response:</dt>
   <dd>
-      Code: 404 NOT FOUND<br>
-      Content:<br> 
-      <code>{ "error": "User not found for param combination" }</code>
+      Code: 200<br>
+      Content:<br>
+      <code>{ 
+                "status": "error"
+                "isAdmin": false 
+            }</code>
   </dd>
 
   <dt>Sample call</dt>
