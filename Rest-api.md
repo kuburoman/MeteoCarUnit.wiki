@@ -1,23 +1,51 @@
 # Needed rest API for server communication.
 
-## User login
+## For all request
+<dl>
+  <dt>Error Response:</dt>
+  <dd>
+      Code: 401<br>
+      Code: 400<br>
+      Content: 
+<code>
+{
+   "code": [String],
+   "message": [String]
+}
+</code></dd>
+<dt>Possible Error Codes</dt>
+<dd>WRONG_USER_CREDENTIALS: User with given username and password not found.</dd>
+<dd>WRONG_BOARD_UNIT: Board unit with given name and secret key not found.</dd>
+<dd>WRONG_USER_FOR_BOARD_UNIT: User doesnt belong to given board unit.</dd>
+<dd>USER_NOT_FOUND: User not found.</dd>
+<dd>INVALID_JSON: Invalid json</dd>
+<dd>BOARD_UNIT_IS_NOT_LINKED_WITH_CAR: Board unit is not linked with car.</dd>
+<dd>NEWER_OBD_PIDS_ARE_STORED: Newer OBD Pids are stored.</dd>
+<dd>WRONG_QUERY_PARAMETER: </dd>
+<dd>TRIP_DOESNT_EXIST: </dd>
+  <dt>Header param</dt>
+  <dd>
+      Secret-Key=[String]
+  </dd>
+</dl>
 
+
+
+## User login
 Verifies username and password and returns information if user is admin.
 
 <dl>
   <dt>URL:</dt>
-  <dd>/data/login</dd>
+  <dd>/boardUnit/{boardUnitName}/login</dd>
 
   <dt>Method:</dt>
   <dd>POST</dd>
-
+ 
   <dt>URL Params:</dt>
   <dd>None</dd>
 
   <dt>Data Params:</dt>
   <dd>
-      boardUnitId=[String]<br>
-      secretKey=[String]<br>
       username=[String]<br>
       password=[String]
   </dd>
@@ -31,34 +59,24 @@ Verifies username and password and returns information if user is admin.
                 "isAdmin": [Boolean] 
             }</code>
   </dd>
-  <dt>Error Response:</dt>
-  <dd>
-      Code: 200<br>
-      Content:<br>
-      <code>{ 
-                "status": "error"
-                "isAdmin": false 
-            }</code>
-  </dd>
+
 
   <dt>Sample call</dt>
   <dd><pre><code>
   {
-      "boardUnitId": "android2",<br>
-      "secretKey": "Ninjahash",<br>
       "username": "Johny",<br>
       "password": "root"
   }
   </code></pre></dd>
   </dl>
 
-## Send data
+## Send trip data
 
 Verifies username and password and returns information if user is admin.
 
 <dl>
   <dt>URL:</dt>
-  <dd>/data/access</dd>
+  <dd>/boardUnit/{boardUnitName}/trips</dd>
 
   <dt>Method:</dt>
   <dd>POST</dd>
@@ -70,8 +88,6 @@ Verifies username and password and returns information if user is admin.
   <dd>
   <pre><code>
 {
-   "boardUnitId": [String],
-   "secretKey": [String],
    "trip": [String],
    "user": [String],
    "records":[
@@ -117,18 +133,10 @@ if code == acc then
       Code: 200<br>
       Content: None
   </dd>
-  <dt>Error Response:</dt>
-  <dd>
-      Code: 403 Forbidden<br>
-      Content:<br> 
-      <code>{ "error": "BoardUnit with SecretKey not recognized" }</code>
-  </dd>
 
   <dt>Sample call</dt>
   <dd><pre><code>
 {
-   "boardUnitId":"secretUnitName",
-   "secretKey":"secretUnitkey",
    "trip":"big102555",
    "user":"pepa",
    "records":[
@@ -166,11 +174,11 @@ if code == acc then
 
 ## Get OBD codes
 
-Returns all obd codes for board unit.
+Returns all OBD Pid codes for board unit.
 
 <dl>
   <dt>URL:</dt>
-  <dd>/data/obdCodes</dd>
+  <dd>/boardUnit/{boardUnitName}/obdpids</dd>
 
   <dt>Method:</dt>
   <dd>GET</dd>
@@ -190,7 +198,7 @@ Returns all obd codes for board unit.
       Content:<br>
       <pre><code>
 {
-   "codes":[
+   "records":[
       {
          "name": [String],
          "tag": [String],
@@ -205,12 +213,6 @@ Returns all obd codes for board unit.
 }
 
       </pre></code>
-  </dd>
-  <dt>Error Response:</dt>
-  <dd>
-      Code: 404 Not found<br>
-      Content:<br> 
-      <code>{ "error": "BoardUnit not found" }</code>
   </dd>
 
   <dt>Sample responce</dt>
