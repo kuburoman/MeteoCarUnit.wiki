@@ -317,7 +317,7 @@ Creates Filter seetings for board unit.
   <dd>POST</dd>
 
   <dt>Data Params:</dt>
-  <dd>{
+  <dd><pre><code>{
    "records":[
       {
          "OBDPidTag": [String],
@@ -326,7 +326,7 @@ Creates Filter seetings for board unit.
          "updateTime": [Number]
       }
    ]
-}</dd>
+}</code></pre></dd>
 
   <dt>Success Response:</dt>
   <dd>Code: 200</dd>
