@@ -185,8 +185,7 @@ Returns all OBD Pid codes for board unit.
 
   <dt>URL Params:</dt>
   <dd>
-  updateTime= [Number]<br>
-  boardUnitId= [String]
+  updateTime= [Number]
   </dd>
 
   <dt>Data Params:</dt>
@@ -242,4 +241,131 @@ Returns all OBD Pid codes for board unit.
    ]
 }
   </code></pre></dd>
+  </dl>
+
+## Create OBD codes
+
+Creates OBD Pid codes for board unit.
+
+<dl>
+  <dt>URL:</dt>
+  <dd>/boardUnit/{boardUnitName}/obdpids</dd>
+
+  <dt>Method:</dt>
+  <dd>POST</dd>
+
+  <dt>URL Params:</dt>
+  <dd>none</dd>
+
+  <dt>Data Params:</dt>
+  <dd>{
+   "records":[
+      {
+         "name": [String],
+         "tag": [String],
+         "pidCode": [String],
+         "formula": [String],
+         "min": [Number],
+         "max": [Number],
+         "active": [Boolean],
+         "updateTime": [Number]
+      }
+   ]
+}</dd>
+
+  <dt>Success Response:</dt>
+  <dd>Code: 200</dd>
+
+  <dt>Sample call</dt>
+  <dd><pre><code>
+ {
+   "codes":[
+      {
+         "name": "Rychlost",
+         "tag": "obd_speed",
+         "pidCode": "010D1",
+         "formula": "A",
+         "min": "-40",
+         "max": "255",
+         "active": true,
+         "updateTime": "1255520000"
+      },
+      {
+         "name": "Otacky",
+         "tag": "obd_rpm",
+         "pidCode": "010C2",
+         "formula": "((A*256)+B)/4",
+         "min": "0",
+         "max": "16384",
+         "active": true,
+         "updateTime": "1255520025"
+      }
+   ]
+}
+  </code></pre></dd>
+  </dl>
+
+## Create FilterSettings
+
+Creates Filter seetings for board unit.
+
+<dl>
+  <dt>URL:</dt>
+  <dd>/boardUnit/{boardUnitName}/filterSettings</dd>
+
+  <dt>Method:</dt>
+  <dd>POST</dd>
+
+  <dt>Data Params:</dt>
+  <dd>{
+   "records":[
+      {
+         "OBDPidTag": [String],
+         "filterCode": [String],
+         "active": [Boolean],
+         "updateTime": [Number]
+      }
+   ]
+}</dd>
+
+  <dt>Success Response:</dt>
+  <dd>Code: 200</dd>
+  </dl>
+
+## Create Filter Settings
+
+Creates Filter settings for board unit.
+
+<dl>
+  <dt>URL:</dt>
+  <dd>/boardUnit/{boardUnitName}/filterSettings</dd>
+
+  <dt>Method:</dt>
+  <dd>GET</dd>
+
+  <dt>URL Params:</dt>
+  <dd>
+  lastUpdateTime= [Number]
+  </dd>
+
+  <dt>Data Params:</dt>
+  <dd>none</dd>
+
+  <dt>Success Response:</dt>
+  <dd>
+      Code: 200<br>
+      Content:<br>
+      <pre><code>
+{
+   "records":[
+      {
+         "OBDPidTag": [String],
+         "filterCode": [String],
+         "active": [Boolean],
+         "updateTime": [Number]
+      }
+   ]
+}
+      </pre></code>
+  </dd>
   </dl>
